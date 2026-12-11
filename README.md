@@ -17,7 +17,7 @@ All needed packages are specified in the requirements.txt. The website is genera
 
 # Installation
 
-1. Unzip the project and open the dataset_viewer folder in VS Code or a terminal.
+1. Unzip the project and open the project folder in VS Code or a terminal.
 2. Create virtual environment by running python -m venv .venv.
 3. If you are using Windows PowerShell, first activate the PowerShell environment by running .\.venv\Scripts\Activate.ps1.
 4. Use python -m pip install -r requirements.txt to install the necessary packages.
