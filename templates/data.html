@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>View and Search Records</h2>
+<p>Rows: {{ total_rows }} | Columns: {{ total_columns }} |
+   Duplicates removed: {{ duplicates }} | Missing values: {{ missing }}</p>
+
+<form method="GET">
+    <select name="column">
+        {% for c in columns %}
+            <option value="{{ c }}" {% if c == column %}selected{% endif %}>{{ c }}</option>
+        {% endfor %}
+    </select>
+    <input type="text" name="value" value="{{ value }}" placeholder="Type a word or value">
+    <button type="submit">Search</button>
+    <a href="{{ url_for('view_data') }}">Show All Records</a>
+</form>
+
+<form method="GET">
+    Sort by:
+    <select name="sort_column">
+        {% for c in columns %}
+            <option value="{{ c }}" {% if c == sort_column %}selected{% endif %}>{{ c }}</option>
+        {% endfor %}
+    </select>
+    <select name="order">
+        <option value="asc" {% if order == "asc" %}selected{% endif %}>Ascending</option>
+        <option value="desc" {% if order == "desc" %}selected{% endif %}>Descending</option>
+    </select>
+    <button type="submit">Sort</button>
+</form>
+
+<form method="GET">
+    Filter:
+    <select name="program">
+        <option value="">All programs</option>
+        {% for p in programs %}
+            <option value="{{ p }}" {% if p == program %}selected{% endif %}>{{ p }}</option>
+        {% endfor %}
+    </select>
+    <select name="year">
+        <option value="">All years</option>
+        {% for y in years %}
+            <option value="{{ y }}" {% if y == year %}selected{% endif %}>Year {{ y }}</option>
+        {% endfor %}
+    </select>
+    <select name="grade">
+        <option value="">All grades</option>
+        {% for g in grades %}
+            <option value="{{ g }}" {% if g == grade %}selected{% endif %}>{{ g }}</option>
+        {% endfor %}
+    </select>
+    <button type="submit">Filter</button>
+</form>
+
+<p><a href="{{ url_for('export') }}">Download CSV</a></p>
+
+<table>
+    <tr>
+        {% for c in columns %}<th>{{ c }}</th>{% endfor %}
+    </tr>
+    {% for row in rows %}
+    <tr>
+        {% for c in columns %}<td>{{ row[c] or "Missing" }}</td>{% endfor %}
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}
